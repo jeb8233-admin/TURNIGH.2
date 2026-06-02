@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="it"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Gestione Turni H24 - Vincolo Dinamico 11h&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #333; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>h1, h2, h3 { color: #2c3e50; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.navbar { display: flex; gap: 10px; margin-bottom: 20px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button { background: #3498db; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button:hover { background: #2980b9; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>th, td { border: 1px solid #dfe6e9; padding: 12px; text-align: center; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>th { background: #f1f2f6; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Stili dinamici dei Turni */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.cell-M { background: #ffeaa7 !important; color: #d35400; font-weight: bold; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.cell-P { background: #fab1a0 !important; color: #d35400; font-weight: bold; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.cell-N { background: #6c5ce7 !important; color: white; font-weight: bold; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.cell-R { background: #b2bec3 !important; color: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.cell-BLOCCATO { background: #ff7675 !important; color: white; font-weight: bold; text-decoration: line-through; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.info-box { background: #e8f4f8; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 20px; border-radius: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Sistema Turni H24 con Riposo Automatico Calcolato&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="info-box"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p&gt;&lt;strong&gt;💡 Come funziona il movimento automatico:&lt;/strong&gt; Modificanto il turno del &lt;strong&gt;Giorno 1&lt;/strong&gt;, il sistema calcola all'istante le 11 ore di stacco necessarie e sposta/modifica automaticamente le opzioni del &lt;strong&gt;Giorno 2&lt;/strong&gt;. Se un turno diventa illegale, viene bloccato e convertito automaticamente in Riposo (R).&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="admin-panel" class="panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2&gt;🛡️ Tabellone di Controllo Amministratore (67 Dipendenti)&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Dipendente&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Giorno 1 (Modifica questo)&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Giorno 2 (Si muove in automatico)&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Stato Stacco Orario Garantito&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tbody id="tabella-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/tbody&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Generiamo i 67 dipendenti con un turno iniziale standard</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let dipendenti = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 1; i &lt;= 67; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Distribuzione iniziale simulata sui 3 turni</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let turnoIniziale = "M";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (i &gt; 25 &amp;&amp; i &lt;= 45) turnoIniziale = "P";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (i &gt; 45 &amp;&amp; i &lt;= 55) turnoIniziale = "N";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (i &gt; 55) turnoIniziale = "R";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>dipendenti.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>nome: "Dipendente_" + i,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>giorno1: turnoIniziale,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>giorno2: "M" // Default iniziale</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function calcolaRiposoAutomatico(dipendente) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let g1 = dipendente.giorno1;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// LOGICA AUTOMATICA DEL RIPOSO (Spasamento automatico del blocco 11h)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (g1 === "P") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Se fa Pomeriggio (finisce alle 22:00), lo stacco di 11h finisce alle 09:00 del giorno dopo.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Quindi la Mattina (che inizia alle 06:00) è vietata! Il blocco si sposta automaticamente su P, N o R.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (dipendente.giorno2 === "M") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>dipendente.giorno2 = "P"; // Sposta automaticamente al primo turno disponibile</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (g1 === "N") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Se fa Notte (finisce alle 06:00 del mattino), lo stacco di 11h scade alle 17:00.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Questo rende impossibile fare sia Mattina che Pomeriggio stessogiorno. Giorno 2 DEVE essere Riposo (R).</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>dipendente.giorno2 = "R"; // Forza il blocco di riposo automatico</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function cambiaTurnoG1(index, nuovoTurno) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>dipendenti[index].giorno1 = nuovoTurno;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>calcolaRiposoAutomatico(dipendenti[index]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderTabella();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function cambiaTurnoG2(index, nuovoTurno) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>dipendenti[index].giorno2 = nuovoTurno;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>renderTabella();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function renderTabella() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const tbody = document.getElementById('tabella-body');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>tbody.innerHTML = "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>dipendenti.forEach((d, index) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Esegui il calcolo preventivo per la sicurezza dei blocchi</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>calcolaRiposoAutomatico(d);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let infoStacco = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let cellClassG1 = "cell-" + d.giorno1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let cellClassG2 = "cell-" + d.giorno2;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Generazione testo descrittivo dello stacco orario in tempo reale</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (d.giorno1 === "M") infoStacco = "🟢 16 ore di stacco. Massimo riposo.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (d.giorno1 === "P") infoStacco = "🟡 16h di stacco. Bloccata la Mattina del G2.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (d.giorno1 === "N") infoStacco = "🔴 Turno Notturno. Blocco Riposo 11h attivo su G2.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (d.giorno1 === "R") infoStacco = "🟢 In riposo. Massima flessibilità.";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Costruzione opzioni selettore Giorno 2 con blocchi disabilitati (disabled)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let opzioniG2 = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="M" ${d.giorno2 === 'M' ? 'selected' : ''} ${d.giorno1 === 'P' || d.giorno1 === 'N' ? 'disabled' : ''}&gt;Mattina (M)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="P" ${d.giorno2 === 'P' ? 'selected' : ''} ${d.giorno1 === 'N' ? 'disabled' : ''}&gt;Pomeriggio (P)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="N" ${d.giorno2 === 'N' ? 'selected' : ''} ${d.giorno1 === 'N' ? 'disabled' : ''}&gt;Notte (N)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;option value="R" ${d.giorno2 === 'R' ? 'selected' : ''}&gt;Riposo (R)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>let tr = document.createElement('tr');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tr.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;td&gt;&lt;strong&gt;${d.nome}&lt;/strong&gt;&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;td class="${cellClassG1}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;select onchange="cambiaTurnoG1(${index}, this.value)" style="padding:5px; font-weight:bold;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="M" ${d.giorno1 === 'M' ? 'selected' : ''}&gt;M (06-14)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="P" ${d.giorno1 === 'P' ? 'selected' : ''}&gt;P (14-22)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="N" ${d.giorno1 === 'N' ? 'selected' : ''}&gt;N (22-06)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;option value="R" ${d.giorno1 === 'R' ? 'selected' : ''}&gt;R (Riposo)&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;td class="${cellClassG2}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;select onchange="cambiaTurnoG2(${index}, this.value)" style="padding:5px; font-weight:bold;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>${opzioniG2}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;td style="font-size: 13px; text-align: left; padding-left: 20px;"&gt;${infoStacco}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tbody.appendChild(tr);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Primo avvio della griglia automatica</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderTabella();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
